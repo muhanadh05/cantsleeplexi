@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cant sleep lexi?</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(18, 24, 38, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e6ebf5;
+      --muted: #9aa6be;
+      --accent: #a8b8e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 48px 20px 120px;
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: #f3f6fc;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #f3f6fc;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .card p {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 28px 0;
+    }
+
+    .closing {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .closing p {
+      color: #f3f6fc;
+      margin-bottom: 10px;
+    }
+
+    .closing .soft {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .breathe-section {
+      text-align: center;
+    }
+
+    .breathe-section h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #f3f6fc;
+      margin-bottom: 8px;
+    }
+
+    .breathe-hint {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .circle-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 160px;
+      margin-bottom: 16px;
+    }
+
+    #breathe-btn {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1px solid rgba(168, 184, 224, 0.45);
+      background: rgba(168, 184, 224, 0.12);
+      color: #f3f6fc;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 4s ease-in-out, background 4s ease-in-out, border-color 4s ease-in-out, box-shadow 4s ease-in-out;
+      outline: none;
+    }
+
+    #breathe-btn:hover {
+      border-color: rgba(168, 184, 224, 0.75);
+    }
+
+    #breathe-btn.inhale {
+      transform: scale(1.38);
+      background: rgba(168, 184, 224, 0.24);
+      border-color: rgba(168, 184, 224, 0.85);
+      box-shadow: 0 0 36px rgba(168, 184, 224, 0.22);
+    }
+
+    #breathe-btn.exhale {
+      transform: scale(1);
+      background: rgba(168, 184, 224, 0.1);
+      border-color: rgba(168, 184, 224, 0.35);
+      box-shadow: 0 0 0 rgba(168, 184, 224, 0);
+    }
+
+    .sound-guide {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .sound-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      background: rgba(11, 15, 25, 0.92);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 20px;
+    }
+
+    .sound-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sound-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .sound-btn.active {
+      background: rgba(168, 184, 224, 0.2);
+      border-color: rgba(168, 184, 224, 0.55);
+      color: #f3f6fc;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    #volume {
+      width: 110px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 36px 16px 136px;
+      }
+      .card {
+        padding: 24px 20px;
+      }
+      .sound-inner {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <main class="container">
+    <a class="back-link" href="index.html">← back home</a>
+
+    <header>
+      <h1>cant sleep lexi?</h1>
+      <p>i hope this helps</p>
+    </header>
+
+    <section class="card">
+      <p>its okay.</p>
+      <p>you dont need to solve everything tonight.</p>
+      <p>nothing needs an answer right now.</p>
+      <p>you can let your mind breathe.</p>
+      <p>you can put it all down and just sleep.</p>
+      <p>you deserve some good rest.</p>
+
+      <div class="divider"></div>
+
+      <p>you deserve the world. i see how hard youre trying, even when things aren't easy. please know that none of your efforts go unnoticed.</p>
+
+      <div class="closing">
+        <p>i love you, lexi.</p>
+        <p>i hope this helps out, even a little bit.</p>
+        <p class="soft">goodnight and sweetdreams.</p>
+      </div>
+    </section>
+
+    <section class="card breathe-section">
+      <h2>breathe with me</h2>
+      <p class="breathe-hint">tap the circle to start. breathe in as it grows, and breathe out as it gets smaller — just go at your own pace.</p>
+      <div class="circle-wrap">
+        <button id="breathe-btn" type="button">start</button>
+      </div>
+      <p class="sound-guide">if you want some background sound, tap brown noise or soft rain in the bar below. use the slider to keep it gentle, and tap off whenever you want.</p>
+    </section>
+  </main>
+
+  <div class="sound-bar" role="region" aria-label="background sound controls">
+    <div class="sound-inner">
+      <div class="sound-buttons">
+        <button class="sound-btn active" data-sound="off" type="button">off</button>
+        <button class="sound-btn" data-sound="brown" type="button">brown noise</button>
+        <button class="sound-btn" data-sound="rain" type="button">soft rain</button>
+      </div>
+      <div class="volume-wrap">
+        <label for="volume">volume</label>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.35" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: Math.floor((canvas.width * canvas.height) / 9000) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        alpha: Math.random() * 0.6 + 0.2,
+        speed: Math.random() * 0.008 + 0.002,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawStars(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        const twinkle = 0.55 + 0.45 * Math.sin(time * s.speed + s.phase);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 240, 255, ${(s.alpha * twinkle).toFixed(3)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    requestAnimationFrame(drawStars);
+
+    const breatheBtn = document.getElementById("breathe-btn");
+    let breathing = false;
+    let breatheTimer = null;
+    let inhaling = true;
+
+    function runBreathCycle() {
+      if (!breathing) return;
+      if (inhaling) {
+        breatheBtn.textContent = "in";
+        breatheBtn.classList.remove("exhale");
+        breatheBtn.classList.add("inhale");
+      } else {
+        breatheBtn.textContent = "out";
+        breatheBtn.classList.remove("inhale");
+        breatheBtn.classList.add("exhale");
+      }
+      inhaling = !inhaling;
+      breatheTimer = setTimeout(runBreathCycle, 4000);
+    }
+
+    breatheBtn.addEventListener("click", () => {
+      breathing = !breathing;
+      clearTimeout(breatheTimer);
+      if (breathing) {
+        inhaling = true;
+        runBreathCycle();
+      } else {
+        breatheBtn.textContent = "start";
+        breatheBtn.classList.remove("inhale", "exhale");
+      }
+    });
+
+    let audioCtx = null;
+    let masterGain = null;
+    let currentSource = null;
+    let currentMode = "off";
+
+    const soundButtons = document.querySelectorAll(".sound-btn");
+    const volumeSlider = document.getElementById("volume");
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function stopCurrentSource() {
+      if (currentSource) {
+        try {
+          currentSource.stop();
+        } catch (e) {}
+        currentSource.disconnect();
+        currentSource = null;
+      }
+    }
+
+    function createBrownNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 2.8;
+      }
+      return buffer;
+    }
+
+    function createPinkRainBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function setSound(mode) {
+      soundButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sound === mode);
+      });
+
+      if (mode === "off") {
+        currentMode = "off";
+        if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0, now + 0.6);
+          setTimeout(() => {
+            if (currentMode === "off") stopCurrentSource();
+          }, 650);
+        }
+        return;
+      }
+
+      ensureAudio();
+      stopCurrentSource();
+      currentMode = mode;
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = mode === "brown" ? createBrownNoiseBuffer(audioCtx) : createPinkRainBuffer(audioCtx);
+      source.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = mode === "rain" ? 1400 : 420;
+      source.connect(filter);
+      filter.connect(masterGain);
+
+      source.start();
+      currentSource = source;
+
+      const now = audioCtx.currentTime;
+      const target = parseFloat(volumeSlider.value) * 0.55;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(target, now + 0.8);
+    }
+
+    soundButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setSound(btn.dataset.sound));
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      if (audioCtx && masterGain && currentMode !== "off") {
+        const now = audioCtx.currentTime;
+        const target = parseFloat(volumeSlider.value) * 0.55;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(target, now, 0.08);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>just a reminder, lexi</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(18, 24, 38, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e6ebf5;
+      --muted: #9aa6be;
+      --accent: #a8b8e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 48px 20px 120px;
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: #f3f6fc;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #f3f6fc;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .card p {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 28px 0;
+    }
+
+    .closing {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .closing p {
+      color: #f3f6fc;
+      margin-bottom: 0;
+    }
+
+    .sound-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      background: rgba(11, 15, 25, 0.92);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 20px;
+    }
+
+    .sound-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sound-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .sound-btn.active {
+      background: rgba(168, 184, 224, 0.2);
+      border-color: rgba(168, 184, 224, 0.55);
+      color: #f3f6fc;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    #volume {
+      width: 110px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 36px 16px 136px;
+      }
+      .card {
+        padding: 24px 20px;
+      }
+      .sound-inner {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <main class="container">
+    <a class="back-link" href="index.html">← back home</a>
+
+    <header>
+      <h1>just a reminder, lexi</h1>
+      <p>in case you ever forget</p>
+    </header>
+
+    <section class="card">
+      <p>you are genuinely one of the warmest people i know. you have a way of making things feel a little lighter just by being there.</p>
+      <p>i want you know that you have an amazing smile and beautiful brown eyes that make everything feel a little softer and a little brighter.</p>
+      <p>i love how deeply you care about the people around you. you try so hard, even when you're tired, and you carry so much grace through all of it.</p>
+      <p>you don't have to be perfect, and you don't have to have it all figured out. you're more than enough just as you are right now.</p>
+
+      <div class="divider"></div>
+
+      <p>i know i haven't always got things right and i know theres times i've upset you. i'm not writing this to ask for anything i just wanted you to have somewhere you come back to whenever you need reminding how wonderful youre really are.</p>
+
+      <div class="closing">
+        <p>im genuinely lucky that i got to know you. i love you so much.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="sound-bar" role="region" aria-label="background sound controls">
+    <div class="sound-inner">
+      <div class="sound-buttons">
+        <button class="sound-btn active" data-sound="off" type="button">off</button>
+        <button class="sound-btn" data-sound="brown" type="button">brown noise</button>
+        <button class="sound-btn" data-sound="rain" type="button">soft rain</button>
+      </div>
+      <div class="volume-wrap">
+        <label for="volume">volume</label>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.35" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: Math.floor((canvas.width * canvas.height) / 9000) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        alpha: Math.random() * 0.6 + 0.2,
+        speed: Math.random() * 0.008 + 0.002,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawStars(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        const twinkle = 0.55 + 0.45 * Math.sin(time * s.speed + s.phase);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 240, 255, ${(s.alpha * twinkle).toFixed(3)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    requestAnimationFrame(drawStars);
+
+    let audioCtx = null;
+    let masterGain = null;
+    let currentSource = null;
+    let currentMode = "off";
+
+    const soundButtons = document.querySelectorAll(".sound-btn");
+    const volumeSlider = document.getElementById("volume");
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function stopCurrentSource() {
+      if (currentSource) {
+        try {
+          currentSource.stop();
+        } catch (e) {}
+        currentSource.disconnect();
+        currentSource = null;
+      }
+    }
+
+    function createBrownNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 2.8;
+      }
+      return buffer;
+    }
+
+    function createPinkRainBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function setSound(mode) {
+      soundButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sound === mode);
+      });
+
+      if (mode === "off") {
+        currentMode = "off";
+        if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0, now + 0.6);
+          setTimeout(() => {
+            if (currentMode === "off") stopCurrentSource();
+          }, 650);
+        }
+        return;
+      }
+
+      ensureAudio();
+      stopCurrentSource();
+      currentMode = mode;
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = mode === "brown" ? createBrownNoiseBuffer(audioCtx) : createPinkRainBuffer(audioCtx);
+      source.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = mode === "rain" ? 1400 : 420;
+      source.connect(filter);
+      filter.connect(masterGain);
+
+      source.start();
+      currentSource = source;
+
+      const now = audioCtx.currentTime;
+      const target = parseFloat(volumeSlider.value) * 0.55;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(target, now + 0.8);
+    }
+
+    soundButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setSound(btn.dataset.sound));
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      if (audioCtx && masterGain && currentMode !== "off") {
+        const now = audioCtx.currentTime;
+        const target = parseFloat(volumeSlider.value) * 0.55;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(target, now, 0.08);
+      }
+    });
+  </script>
+</body>
+</html>
